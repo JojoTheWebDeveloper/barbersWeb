@@ -1,0 +1,117 @@
+/* Barber shop responsive styles */
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --muted: #94a3b8;
+  --accent: #22c55e;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  padding: 24px;
+  text-align: center;
+  background: transparent;
+}
+section {
+  max-width: 1000px;
+  margin: 16px auto;
+  padding: 12px;
+}
+.card {
+  background: var(--card);
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+}
+
+/* Icon spacing */
+.bx,
+lord-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+lord-icon {
+  display: inline-block;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: inherit;
+}
+button {
+  background: var(--accent);
+  border: none;
+  color: #04210f;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hidden {
+  display: none;
+}
+.admin {
+  background: #1e293b;
+}
+#calendar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#calendar > div {
+  background: #071228;
+  padding: 8px;
+  border-radius: 6px;
+  min-width: 140px;
+}
+#adminBookings {
+  max-height: 200px;
+  overflow: auto;
+}
+@media (min-width: 700px) {
+  .row {
+    display: flex;
+    gap: 12px;
+  }
+  .row > * {
+    flex: 1;
+  }
+  input[type="time"],
+  input[type="date"],
+  select {
+    max-width: 260px;
+  }
+}
+/* small UI helpers */
+.small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.notice {
+  background: #0b1220;
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.footer {
+  max-width: 1000px;
+  margin: 8px auto;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

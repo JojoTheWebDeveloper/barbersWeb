@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Barber Shop Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <!-- Paystack -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+
+    <!-- PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.lordicon.com/libs/mssddfmo/lord-icon-2.1.0.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>
+        <i class="bx bx-scissors"></i> Barber Shop Platform
+        <lord-icon
+          src="https://cdn.lordicon.com/etqtjlnw.json"
+          trigger="loop"
+          colors="primary:#22c55e,secondary:#ffffff"
+          style="width: 36px; height: 36px"
+        ></lord-icon>
+      </h1>
+      <p>Booking • Payments • Realtime • Analytics</p>
+    </header>
+
+    <section class="card">
+      <h2><i class="bx bx-envelope"></i> Email Login</h2>
+      <input id="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Password" />
+      <button onclick="emailLogin()">Login / Signup</button>
+    </section>
+
+    <section class="card">
+      <h2><i class="bx bx-phone"></i> Phone OTP (2FA)</h2>
+      <input id="phone" placeholder="+234xxxxxxxxxx" />
+      <div id="recaptcha"></div>
+      <button onclick="sendOTP()">Send OTP</button>
+      <input id="otp" placeholder="Enter OTP" />
+      <button onclick="verifyOTP()">Verify OTP</button>
+    </section>
+
+    <section class="card">
+      <h2><i class="bx bx-calendar-check"></i> Book Appointment</h2>
+      <select id="service">
+        <option>Classic Haircut</option>
+        <option>Fade & Taper</option>
+        <option>Beard Grooming</option>
+        <option>VIP Home Service</option>
+      </select>
+      <input id="date" type="date" />
+      <input id="time" type="time" />
+      <button onclick="book()">Book & Pay</button>
+    </section>
+
+    <section class="card">
+      <h2><i class="bx bx-calendar"></i> Barber Availability</h2>
+      <input id="availDate" type="date" />
+      <select id="availStatus">
+        <option>Available</option>
+        <option>Busy</option>
+        <option>Off</option>
+      </select>
+      <button onclick="setAvailability()">Update</button>
+      <div id="calendar"></div>
+    </section>
+
+    <section id="admin" class="card admin hidden">
+      <h2><i class="bx bx-bar-chart-alt-2"></i> Admin Dashboard</h2>
+      <p>Total Bookings: <span id="totalBookings">0</span></p>
+      <p>Total Revenue: ₦<span id="revenue">0</span></p>
+      <p>Top Service: <span id="topService">-</span></p>
+      <p>Peak Hour: <span id="peakHour">-</span></p>
+      <p>Fraud Alerts: <span id="fraudCount">0</span></p>
+
+      <h3>AI Insights</h3>
+      <ul id="aiInsights"></ul>
+
+      <h3>Customer Retention</h3>
+      <div id="retention"></div>
+
+      <h3>Bookings</h3>
+      <div id="adminBookings"></div>
+    </section>
+
+    <script defer src="./main.js"></script>
+  </body>
+</html>
